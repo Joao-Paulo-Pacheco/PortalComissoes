@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Portal.Application/Portal.Application.csproj" />
+  <Project Path="Portal.Domain/Portal.Domain.csproj" />
+  <Project Path="Portal.Infra.Data.Repository/Portal.Infra.Data.Repository.csproj" />
+  <Project Path="Portal.Tests/Portal.Tests.csproj" Id="b7b75fea-14a5-4938-867c-0d9c97e80106" />
+  <Project Path="Portal.Web/Portal.Web.csproj" />
+</Solution>

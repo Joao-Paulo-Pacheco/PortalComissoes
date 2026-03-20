@@ -1,0 +1,33 @@
+﻿@model Portal.Web.ViewModels.Vendedores.SalvarVendedorViewModel
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="NomeCompleto" class="form-label"></label>
+        <input asp-for="NomeCompleto" class="form-control" />
+        <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Cpf" class="form-label"></label>
+        <input asp-for="Cpf" class="form-control" />
+        <span asp-validation-for="Cpf" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Telefone" class="form-label"></label>
+        <input asp-for="Telefone" class="form-control" />
+        <span asp-validation-for="Telefone" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="PercentualComissao" class="form-label"></label>
+        <input asp-for="PercentualComissao" class="form-control" />
+        <span asp-validation-for="PercentualComissao" class="text-danger"></span>
+    </div>
+</div>

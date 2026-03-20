@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Pacheco\\Portal\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{066BDFF7-44CD-61C2-A3CB-F5250C512D7D}|Portal.Infra.Data.Repository\\Portal.Infra.Data.Repository.csproj|d:\\pacheco\\portal\\portal.infra.data.repository\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{066BDFF7-44CD-61C2-A3CB-F5250C512D7D}|Portal.Infra.Data.Repository\\Portal.Infra.Data.Repository.csproj|solutionrelative:portal.infra.data.repository\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\Pacheco\\Portal\\Portal.Infra.Data.Repository\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Portal.Infra.Data.Repository\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\Pacheco\\Portal\\Portal.Infra.Data.Repository\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Portal.Infra.Data.Repository\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-19T02:38:40.295Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

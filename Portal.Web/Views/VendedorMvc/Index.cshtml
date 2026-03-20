@@ -1,0 +1,96 @@
+﻿@model List<Portal.Web.ViewModels.Vendedores.ListarVendedorViewModel>
+
+@{
+    ViewData["Title"] = "Vendedores";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Vendedores</h2>
+    <a asp-action="Create" class="btn btn-primary">Novo Vendedor</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>% Comissão</th>
+                    <th>Status</th>
+                    <th>Cadastro</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.NomeCompleto</td>
+                            <td>@item.Cpf</td>
+                            <td>@item.Email</td>
+                            <td>@item.Telefone</td>
+                            <td>@item.PercentualComissao</td>
+                            <td>
+                                @if (item.Ativo)
+                                {
+                                    <span class="badge bg-success">Ativo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inativo</span>
+                                }
+                            </td>
+                            <td>@item.DataCadastro.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end">
+
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                    Editar
+                                </a>
+
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Deseja excluir este vendedor?');">
+                                        Excluir
+                                    </button>
+                                </form>
+
+                                @if (item.Ativo)
+                                {
+                                    <form asp-action="Inativar" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-secondary"
+                                                onclick="return confirm('Deseja inativar este vendedor?');">
+                                            Inativar
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="Ativar" asp-route-id="@item.Id" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            Ativar
+                                        </button>
+                                    </form>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8">Nenhum vendedor encontrado.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

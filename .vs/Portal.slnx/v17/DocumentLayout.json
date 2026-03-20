@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\joao.paulo\\source\\repos\\Portal\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B7B75FEA-14A5-4938-867C-0D9C97E80106}|Portal.Tests\\Portal.Tests.csproj|c:\\users\\joao.paulo\\source\\repos\\portal\\portal.tests\\domain\\comissaotests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7B75FEA-14A5-4938-867C-0D9C97E80106}|Portal.Tests\\Portal.Tests.csproj|solutionrelative:portal.tests\\domain\\comissaotests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B7B75FEA-14A5-4938-867C-0D9C97E80106}|Portal.Tests\\Portal.Tests.csproj|c:\\users\\joao.paulo\\source\\repos\\portal\\portal.tests\\domain\\invoicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B7B75FEA-14A5-4938-867C-0D9C97E80106}|Portal.Tests\\Portal.Tests.csproj|solutionrelative:portal.tests\\domain\\invoicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ComissaoTests.cs",
+              "DocumentMoniker": "C:\\Users\\joao.paulo\\source\\repos\\Portal\\Portal.Tests\\Domain\\ComissaoTests.cs",
+              "RelativeDocumentMoniker": "Portal.Tests\\Domain\\ComissaoTests.cs",
+              "ToolTip": "C:\\Users\\joao.paulo\\source\\repos\\Portal\\Portal.Tests\\Domain\\ComissaoTests.cs",
+              "RelativeToolTip": "Portal.Tests\\Domain\\ComissaoTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T01:07:39.336Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "InvoiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\joao.paulo\\source\\repos\\Portal\\Portal.Tests\\Domain\\InvoiceTests.cs",
+              "RelativeDocumentMoniker": "Portal.Tests\\Domain\\InvoiceTests.cs",
+              "ToolTip": "C:\\Users\\joao.paulo\\source\\repos\\Portal\\Portal.Tests\\Domain\\InvoiceTests.cs",
+              "RelativeToolTip": "Portal.Tests\\Domain\\InvoiceTests.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T01:07:17.999Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

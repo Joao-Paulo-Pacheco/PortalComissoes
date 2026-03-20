@@ -1,0 +1,214 @@
+﻿@model Portal.Web.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Dashboard Gerencial</h2>
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-3">
+            <label class="form-label">Data início</label>
+            <input type="date" class="form-control" name="dataInicio"
+                   value="@(Model.Filtro.DataInicio?.ToString("yyyy-MM-dd"))" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Data fim</label>
+            <input type="date" class="form-control" name="dataFim"
+                   value="@(Model.Filtro.DataFim?.ToString("yyyy-MM-dd"))" />
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Vendedor</label>
+            <select class="form-select" name="vendedorId">
+                <option value="">Todos</option>
+                @foreach (var vendedor in Model.Vendedores)
+                {
+                    if (Model.Filtro.VendedorId?.ToString() == vendedor.Value)
+                    {
+                        <option value="@vendedor.Value" selected>@vendedor.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@vendedor.Value">@vendedor.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="statusInvoice">
+                <option value="">Todos</option>
+                @foreach (var status in Model.Statuses)
+                {
+                    if (Model.Filtro.StatusInvoice?.ToString() == status.Value)
+                    {
+                        <option value="@status.Value" selected>@status.Text</option>
+                    }
+                    else
+                    {
+                        <option value="@status.Value">@status.Text</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-12">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Limpar</a>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Total de Invoices</h6>
+                    <h3>@Model.TotalInvoices</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Pendentes</h6>
+                    <h3>@Model.TotalPendentes</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Aprovadas</h6>
+                    <h3>@Model.TotalAprovadas</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Canceladas</h6>
+                    <h3>@Model.TotalCanceladas</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Valor Total Aprovadas</h6>
+                    <h3>@Model.ValorTotalAprovadas.ToString("C")</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Invoices últimos 30 dias</h6>
+                    <h3>@Model.InvoicesUltimos30Dias</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Comissões Pendentes</h6>
+                    <h3>@Model.TotalComissoesPendentes.ToString("C")</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6>Comissões Pagas</h6>
+                    <h3>@Model.TotalComissoesPagas.ToString("C")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    Comissões por Vendedor
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Vendedor</th>
+                                <th>Total de Comissões</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.ComissoesPorVendedor.Any())
+                            {
+                                foreach (var item in Model.ComissoesPorVendedor)
+                                {
+                                    <tr>
+                                        <td>@item.NomeVendedor</td>
+                                        <td>@item.TotalComissoes.ToString("C")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="2">Nenhum registro encontrado.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    Top 5 Vendedores
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Vendedor</th>
+                                <th>Valor de Comissão</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Top5Vendedores.Any())
+                            {
+                                foreach (var item in Model.Top5Vendedores)
+                                {
+                                    <tr>
+                                        <td>@item.NomeVendedor</td>
+                                        <td>@item.ValorComissao.ToString("C")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="2">Nenhum registro encontrado.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
